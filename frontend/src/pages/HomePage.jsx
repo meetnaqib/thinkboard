@@ -1,5 +1,4 @@
 import NoteCard from "../components/NoteCard"
-import Navbar from "../components/Navbar"
 
 const HomePage = () => {
   return (

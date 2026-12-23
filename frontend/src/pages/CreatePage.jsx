@@ -1,7 +1,4 @@
-import NoteCard from "../components/NoteCard.jsx"
-import Navbar from "../components/Navbar.jsx"
 import { Link } from "react-router-dom"
-import { Plus, Pencil, Trash2 } from "lucide-react";
 
 const CreatePage = () => {
   return (
