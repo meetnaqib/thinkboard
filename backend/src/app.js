@@ -1,8 +1,8 @@
 import express from "express"
 import "dotenv/config"
 
-import connectDB from "./index.js"
-import routerController from "./Routes/useRoutes.js"
+import connectDB from "../db/index.js"
+import routerController from "../Routes/useRoutes.js"
 
 const app = express()
 const PORT = process.env.PORT || 3001;

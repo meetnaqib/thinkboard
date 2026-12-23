@@ -1,4 +1,3 @@
-// ../controllers/userController.js
 import Note from "../Models/userModel.js"
 
 export const createNote = async (req, res) => {
