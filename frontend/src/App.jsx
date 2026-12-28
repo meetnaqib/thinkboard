@@ -15,7 +15,7 @@ function App() {
     element: <><Navbar/><CreatePage /></>,
   },
   {
-    path: "/edit",
+    path: "/edit/:id",
     element: <><Navbar/><UpdatePage /></>,
   },
   ])
