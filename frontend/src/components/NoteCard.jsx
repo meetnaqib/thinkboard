@@ -1,37 +1,40 @@
 
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 import { Pencil, Trash2 } from "lucide-react";
-import axios from "axios"
 import { useState, useEffect } from "react";
+import axios from "axios";
+
+const API_URL = "http://localhost:3001/api/note";
 
 const NoteCard = () => {
-  const [notes, setNotes] = useState([])
+  const [notes, setNotes] = useState([]);
 
+  // Fetch all notes
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchNotes = async () => {
       try {
-        const res = await axios.get("http://localhost:3001/api/note")
-        setNotes(res.data)
+        const { data } = await axios.get(API_URL);
+        setNotes(data);
       } catch (error) {
-        console.log("Error fetching notes:", error.message)
+        console.error("Error fetching notes:", error.message);
       }
-    }
+    };
 
-    fetchData()
-  }, [])
+    fetchNotes();
+  }, []);
 
+  // Delete a note
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3001/api/note/${id}`)
+      await axios.delete(`${API_URL}/${id}`);
 
       setNotes((prevNotes) =>
         prevNotes.filter((note) => note._id !== id)
-      )
-
+      );
     } catch (error) {
-      console.error("Error deleting note:", error)
+      console.error("Error deleting note:", error.message);
     }
-  }
+  };
 
   return (
     <>
@@ -60,23 +63,23 @@ const NoteCard = () => {
 
           <div className="mt-5 pt-4 flex items-center justify-between">
             <div className="flex items-center gap-4">
-
-              <Link to={`/edit/${note._id}`}>
-                <button>
-                  <Pencil size={16} className="text-white" />
-                </button>
+              <Link to={`/edit/${note._id}`} aria-label="Edit note">
+                <Pencil size={16} className="text-white" />
               </Link>
 
-              <button onClick={() => handleDelete(note._id)}>
+              <button
+                type="button"
+                onClick={() => handleDelete(note._id)}
+                aria-label="Delete note"
+              >
                 <Trash2 size={16} className="text-red-400" />
               </button>
-
             </div>
           </div>
         </div>
       ))}
     </>
-  )
-}
+  );
+};
 
-export default NoteCard
+export default NoteCard;
