@@ -8,15 +8,24 @@ function App() {
   const router = createBrowserRouter([
   {
     path: "/",
-    element: <><Navbar/><HomePage /></>,
+    element: <>
+                <Navbar/>
+                <HomePage />
+              </>,
   },
   {
     path: "/create",
-    element: <><Navbar/><CreatePage /></>,
+    element: <>
+                <Navbar/>
+                <CreatePage />
+              </>,
   },
   {
     path: "/edit/:id",
-    element: <><Navbar/><UpdatePage /></>,
+    element: <>
+                <Navbar/>
+                <UpdatePage />
+              </>,
   },
   ])
   return (
